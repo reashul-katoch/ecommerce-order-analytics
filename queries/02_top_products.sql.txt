@@ -1,0 +1,23 @@
+-- =====================================================
+-- BUSINESS QUESTION:
+-- Which products sell the most units overall?
+
+-- WHY THIS MATTERS:
+-- Identifies best-selling products for inventory planning,
+-- promotions, and supply chain optimization.
+
+-- APPROACH:
+-- 1. Join products with order items
+-- 2. Sum quantity sold per product
+-- 3. Sort products by total quantity sold
+-- =====================================================
+
+SELECT
+    p.product_name,
+    SUM(oi.quantity) AS total_quantity_sold
+FROM products p
+JOIN order_items oi
+    ON p.pro_id = oi.product_id
+GROUP BY p.product_name
+ORDER BY total_quantity_sold DESC
+LIMIT 5;

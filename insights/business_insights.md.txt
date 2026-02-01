@@ -1,0 +1,94 @@
+# Business Insights – E-Commerce Order Analytics
+
+## 📌 Overview
+This document summarizes the key business insights derived from analyzing the e-commerce
+order dataset using SQL. The focus is on translating query outputs into actionable
+business understanding rather than just presenting raw numbers.
+
+---
+
+## 1️⃣ Monthly Revenue Trend
+**Insight:**
+- Revenue is not evenly distributed across months.
+- Certain months show higher sales, indicating possible seasonality or promotional effects.
+
+**Business Interpretation:**
+- High-revenue months may align with sales campaigns, festivals, or discounts.
+- Low-revenue months indicate opportunities for targeted promotions.
+
+**Business Action:**
+- Increase marketing spend before high-performing months.
+- Introduce offers or bundles during low-revenue periods to stabilize cash flow.
+
+---
+
+## 2️⃣ Top Selling Products
+**Insight:**
+- A small number of products contribute a large percentage of total sales volume.
+- Product sales follow a Pareto-like pattern (80/20 rule).
+
+**Business Interpretation:**
+- Best-selling products drive most of the revenue.
+- Poorly performing products may be consuming inventory space without value.
+
+**Business Action:**
+- Prioritize inventory and marketing for top products.
+- Consider discontinuing or re-pricing low-selling products.
+
+---
+
+## 3️⃣ Customer Lifetime Value (CLTV)
+**Insight:**
+- Repeat customers generate significantly higher lifetime revenue than one-time buyers.
+- Customer value distribution is skewed, with a few customers contributing heavily.
+
+**Business Interpretation:**
+- Retaining existing customers is more profitable than acquiring new ones.
+- High-value customers are critical for long-term business growth.
+
+**Business Action:**
+- Introduce loyalty programs for high-value customers.
+- Use personalized offers to increase repeat purchases.
+
+---
+
+## 4️⃣ Product Ranking by Sales Performance
+**Insight:**
+- Products can be ranked based on total sales using window functions.
+- Ranking reveals clear performance gaps between top, mid, and low performers.
+
+**Business Interpretation:**
+- Rankings help identify star products and underperformers at a glance.
+- Enables performance benchmarking within the product catalog.
+
+**Business Action:**
+- Promote top-ranked products aggressively.
+- Investigate reasons behind low rankings (pricing, visibility, reviews).
+
+---
+
+## 5️⃣ Top Product per Category
+**Insight:**
+- Each category has a clear top-performing product.
+- Category leaders often outperform others by a significant margin.
+
+**Business Interpretation:**
+- Category-level leaders define customer preference.
+- These products influence brand perception within their category.
+
+**Business Action:**
+- Feature category leaders on the homepage or category landing pages.
+- Use top products to cross-sell related items within the same category.
+
+---
+
+## 📈 Overall Business Takeaways
+- Revenue optimization depends on understanding both time-based and product-based trends.
+- Customer retention is a key driver of long-term profitability.
+- Window functions and ranking provide powerful insights for competitive analysis.
+
+---
+
+## 🧠 Analyst Perspective
+This analysis demonstrates how SQL can be used not only for data extraction but also
+for generating insights that support strategic business decisions in e-commerce.

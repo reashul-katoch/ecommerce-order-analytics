@@ -1,0 +1,24 @@
+-- =====================================================
+-- BUSINESS QUESTION:
+-- How does each product rank based on total units sold?
+
+-- WHY THIS MATTERS:
+-- Ranking products helps businesses understand
+-- top performers and underperformers at a glance.
+
+-- APPROACH:
+-- 1. Aggregate total quantity sold per product
+-- 2. Use a window function to rank products
+--    without losing aggregated results
+-- =====================================================
+
+SELECT
+    p.product_name,
+    SUM(oi.quantity) AS total_quantity_sold,
+    RANK() OVER (
+        ORDER BY SUM(oi.quantity) DESC
+    ) AS product_rank
+FROM products p
+JOIN order_items oi
+    ON p.pro_id = oi.product_id
+GROUP BY p.product_name;

@@ -1,0 +1,35 @@
+-- =====================================================
+-- BUSINESS QUESTION:
+-- What is the top-selling product in each category?
+
+-- WHY THIS MATTERS:
+-- Enables category-wise performance analysis,
+-- helping optimize category-level decisions.
+
+-- APPROACH:
+-- 1. Aggregate product sales per category
+-- 2. Rank products within each category using PARTITION BY
+-- 3. Select only the top-ranked product per category
+-- =====================================================
+
+SELECT
+    category_name,
+    product_name,
+    total_quantity_sold
+FROM (
+    SELECT
+        c.category_name,
+        p.product_name,
+        SUM(oi.quantity) AS total_quantity_sold,
+        RANK() OVER (
+            PARTITION BY c.category_name
+            ORDER BY SUM(oi.quantity) DESC
+        ) AS category_rank
+    FROM categories c
+    JOIN products p
+        ON c.category_id = p.category_id
+    JOIN order_items oi
+        ON p.pro_id = oi.product_id
+    GROUP BY c.category_name, p.product_name
+) ranked_products
+WHERE category_rank = 1;

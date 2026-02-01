@@ -1,0 +1,23 @@
+-- =====================================================
+-- BUSINESS QUESTION:
+-- How does revenue change month over month?
+
+-- WHY THIS MATTERS:
+-- Helps management understand growth trends,
+-- seasonality, and revenue stability.
+
+-- APPROACH:
+-- 1. Join orders with payments
+-- 2. Consider only completed payments
+-- 3. Group revenue by month
+-- =====================================================
+
+SELECT
+    YEAR(o.order_date) AS year,
+    MONTH(o.order_date) AS month,
+    SUM(p.amount) AS revenue
+FROM orders o
+JOIN payments p ON o.order_id = p.order_id
+WHERE p.payment_status = 'Completed'
+GROUP BY YEAR(o.order_date), MONTH(o.order_date)
+ORDER BY year, month;
